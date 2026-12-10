@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr" data-theme="astronomic-light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Astronomic, un jeu de plateforme fantastique." />
+    <title>Astronomic — Accueil</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="navbar container-shell">
+        <a class="brand" href="./index.html" aria-label="Accueil Astronomic"><img src="/src/assets/images/astronomic-logo.webp" alt="Astronomic" /><span>Astronomic</span></a>
+        <nav class="navbar-center" aria-label="Navigation principale">
+          <a class="nav-link active" href="./index.html">Accueil</a>
+          <a class="nav-link" href="./jeu.html">Le jeu</a>
+          <a class="nav-link" href="./contact.html">Contact</a>
+        </nav>
+        <div class="header-actions">
+          <label class="theme-switch" title="Changer le thème"><span class="icon-sun"></span><input type="checkbox" class="toggle theme-controller" value="astronomic-dark" aria-label="Activer le thème sombre" /><span class="icon-moon"></span></label>
+          <button id="sound-toggle" class="btn btn-circle btn-ghost" type="button" aria-label="Activer la musique"><span class="icon-volume-2"></span></button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section class="hero-section">
+        <video class="hero-video" autoplay muted loop playsinline aria-hidden="true"><source src="/src/assets/videos/ambiance-bulles.mp4" type="video/mp4" /></video>
+        <div class="hero-overlay"></div>
+        <div class="hero-content container-shell">
+          <p class="eyebrow">Une aventure parmi les étoiles</p>
+          <h1 id="hero-title">Saute vers l'infini</h1>
+          <p class="hero-copy">Explore des mondes suspendus, franchis les portails dimensionnels et découvre le chemin des astres.</p>
+          <a class="btn btn-primary btn-lg cta-bounce" href="./jeu.html">Découvrir le jeu <span class="icon-arrow-right"></span></a>
+        </div>
+      </section>
+      <section class="launch-section section-pad">
+        <div class="container-shell">
+          <div class="section-heading"><p class="eyebrow">Lancement</p><h2>Prêt pour le décollage</h2></div>
+          <div class="launch-grid">
+            <article class="card info-card reveal-card"><div class="card-icon icon-calendar-days"></div><h3>Date de sortie</h3><p>Automne 2027</p></article>
+            <article class="card info-card reveal-card"><div class="card-icon icon-monitor"></div><h3>Plateformes</h3><p>Windows · macOS · Web</p></article>
+            <article class="card info-card reveal-card"><div class="card-icon icon-gamepad-2"></div><h3>Mode</h3><p>Solo · plateformes</p></article>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer"><div class="container-shell footer-inner"><p>Projet étudiant réalisé par Albin Hadzic.<br />Techniques d'intégration multimédia, Collège Montmorency.<br />Non affilié aux titulaires des droits.</p><a href="./contact.html">Nous contacter</a></div></footer>
+    <audio id="ambience" loop preload="none"><source src="/src/assets/audio/musique-ambiance.mp3" type="audio/mpeg" /></audio>
+    <audio id="boing"><source src="/src/assets/audio/boing.mp3" type="audio/mpeg" /></audio>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
