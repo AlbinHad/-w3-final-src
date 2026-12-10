@@ -40,3 +40,10 @@ Les visuels, vidéos et sons du jeu proviennent du dossier de travail du projet 
 ## Configuration EmailJS
 
 Remplacer `VOTRE_TEMPLATE_ID` dans `src/main.js` par l’ID du modèle EmailJS. Utiliser uniquement la clé publique côté navigateur. Ne jamais publier la clé privée dans le code du site.
+
+## Formulaire EmailJS
+
+- Service : `service_avy9fsg`
+- Variables du modèle : `mon_sujet`, `mon_message`, `email`
+- Champs du formulaire : `courriel`, `sujet`, `message`
+- Remplacer `VOTRE_TEMPLATE_ID` dans `src/contact.js` par l'identifiant du modèle créé dans EmailJS.

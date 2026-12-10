@@ -1,8 +1,6 @@
 import './style.css'
-import emailjs from '@emailjs/browser'
 import { gsapAnimations } from './gsap.js'
-
-emailjs.init({ publicKey: 'zd2gfTVzWbjzql6Mo' })
+import './contact.js'
 
 const html = document.documentElement
 const themeController = document.querySelector('.theme-controller')
@@ -55,27 +53,5 @@ document.querySelectorAll('a, button').forEach((element) => {
     }
   })
 })
-
-const contactForm = document.querySelector('#contact-form')
-if (contactForm) {
-  contactForm.addEventListener('submit', async (event) => {
-    event.preventDefault()
-    const status = document.querySelector('#form-status')
-    status.classList.remove('hidden', 'alert-success', 'alert-error')
-    status.classList.add('alert-info')
-    status.textContent = 'Envoi du message…'
-
-    try {
-      await emailjs.sendForm('service_avy9fsg', 'VOTRE_TEMPLATE_ID', contactForm)
-      status.className = 'alert alert-success'
-      status.textContent = 'Message envoyé avec succès. Merci!' 
-      contactForm.reset()
-    } catch (error) {
-      status.className = 'alert alert-error'
-      status.textContent = 'Le formulaire est prêt, mais les identifiants EmailJS doivent être ajoutés.'
-      console.warn('EmailJS non configuré:', error)
-    }
-  })
-}
 
 gsapAnimations()
