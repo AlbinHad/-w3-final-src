@@ -70,32 +70,28 @@ img, video, svg { max-width: 100%; }
 .form-control { display: grid; gap: 8px; margin-bottom: 16px; }
 .form-control span { font-size: .68rem; }
 .hidden { display: none; }
-
-@plugin "daisyui/theme" {
-  name: "astronomic-light";
-  default: true;
-  color-scheme: "light";
-  --color-base-100: oklch(98% 0.02 95);
-  --color-base-200: oklch(94% 0.03 95);
-  --color-base-content: oklch(24% 0.04 260);
-  --color-primary: oklch(68% 0.22 295);
-  --color-primary-content: oklch(100% 0 0);
-  --color-secondary: oklch(78% 0.16 85);
-  --color-accent: oklch(72% 0.17 190);
-}
-
-@plugin "daisyui/theme" {
-  name: "astronomic-dark";
-  color-scheme: "dark";
-  --color-base-100: oklch(18% 0.04 270);
-  --color-base-200: oklch(14% 0.04 270);
-  --color-base-content: oklch(96% 0.02 95);
-  --color-primary: oklch(72% 0.22 300);
-  --color-primary-content: oklch(15% 0.03 300);
-  --color-secondary: oklch(82% 0.16 85);
-  --color-accent: oklch(75% 0.16 190);
-}
-
+.maps-section { background: var(--color-base-200); }
+.maps-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.map-card { overflow: hidden; border: 1px solid color-mix(in oklch, var(--color-base-content) 12%, transparent); border-radius: 22px; background: var(--color-base-100); }
+.map-preview { position: relative; height: 260px; overflow: hidden; display: grid; place-items: center; }
+.map-preview img { position: relative; z-index: 3; width: 72px; image-rendering: pixelated; }
+.map-pink .map-preview { background: #f6a9c7; }
+.map-blue .map-preview { background: #aebdcb; }
+.map-sand .map-preview { background: #d9aa83; }
+.map-yellow .map-preview { background: #f7c95e; }
+.mini-platform { position: absolute; height: 24px; border: 4px solid rgb(70 53 70 / .45); background: #dff3ff88; box-shadow: 0 8px 0 rgb(70 53 70 / .12); }
+.platform-a { width: 42%; left: 8%; bottom: 42px; }
+.platform-b { width: 28%; right: 8%; top: 58px; }
+.map-pink .mini-platform { background: #55b4dcaa; }
+.map-blue .mini-platform { background: #edf6faaa; }
+.map-sand .mini-platform { background: #753f52; }
+.map-yellow .mini-platform { background: #ffef6b; }
+.map-info { display: grid; grid-template-columns: 54px 1fr; gap: 10px 16px; padding: 22px; }
+.map-info span { grid-row: 1 / 3; color: var(--color-primary); font-size: 1.4rem; }
+.map-info h3 { margin: 0; font-size: .78rem; }
+.map-info p { margin: 0; font-family: system-ui, sans-serif; line-height: 1.6; }
+.route-window { width: 100%; min-height: 360px; display: grid; place-items: center; overflow: hidden; border-radius: 24px; background: linear-gradient(135deg, var(--color-base-200), var(--color-base-100)); }
+.route-svg { width: 100%; min-width: 760px; height: 260px; }
 @media (max-width: 900px) {
   .navbar { flex-wrap: wrap; }
   .brand span { display: none; }
@@ -105,6 +101,8 @@ img, video, svg { max-width: 100%; }
   .launch-grid, .world-grid, .controls-grid { grid-template-columns: repeat(2, 1fr); }
   .game-hero-grid, .contact-grid { grid-template-columns: 1fr; }
   .character-stage { min-height: 300px; }
+  .maps-grid { grid-template-columns: 1fr; }
+  .route-svg { min-width: 700px; }
 }
 @media (max-width: 560px) {
   .section-pad { padding: 3.5rem 0; }

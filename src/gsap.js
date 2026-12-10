@@ -3,8 +3,9 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { SplitText } from 'gsap/SplitText'
 import { DrawSVGPlugin } from 'gsap/DrawSVGPlugin'
 import { TextPlugin } from 'gsap/TextPlugin'
+import { MotionPathPlugin } from 'gsap/MotionPathPlugin'
 
-gsap.registerPlugin(ScrollTrigger, SplitText, DrawSVGPlugin, TextPlugin)
+gsap.registerPlugin(ScrollTrigger, SplitText, DrawSVGPlugin, TextPlugin, MotionPathPlugin)
 
 export function gsapAnimations() {
   if (document.querySelector('#hero-title')) {
@@ -27,7 +28,17 @@ export function gsapAnimations() {
   }
 
   if (document.querySelector('#route-line')) {
-    gsap.fromTo('#route-line', { drawSVG: '0%', visibility: 'visible' }, { drawSVG: '100%', duration: 2.5, ease: 'power1.inOut', scrollTrigger: { trigger: '.svg-section', start: 'top 70%', scrub: 1 } })
+    gsap.timeline({
+      scrollTrigger: {
+        trigger: '.svg-section',
+        start: 'top top',
+        end: '+=900',
+        pin: true,
+        scrub: 1,
+      }
+    })
+      .fromTo('#route-line', { drawSVG: '0%', visibility: 'visible' }, { drawSVG: '100%', duration: 4, ease: 'none' })
+      .fromTo('#route-dot', { motionPath: { path: '#route-line', align: '#route-line', alignOrigin: [0.5, 0.5], start: 0, end: 0 } }, { motionPath: { path: '#route-line', align: '#route-line', alignOrigin: [0.5, 0.5], start: 0, end: 1 }, duration: 4, ease: 'none' }, '<')
   }
 
   if (document.querySelector('.cta-bounce')) {
