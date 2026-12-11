@@ -1,10 +1,32 @@
 <!doctype html>
-<html lang="fr" data-theme="astronomic-light">
-  <head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="description" content="Contactez l'équipe Astronomic ou inscrivez-vous à l'infolettre." /><title>Astronomic — Contact</title></head>
-  <body>
-    <header class="site-header"><div class="navbar container-shell"><a class="brand" href="./index.html"><img src="/src/assets/images/astronomic-logo.webp" alt="Astronomic" /><span>Astronomic</span></a><nav class="navbar-center" aria-label="Navigation principale"><a class="nav-link" href="./index.html">Accueil</a><a class="nav-link" href="./jeu.html">Le jeu</a><a class="nav-link active" href="./contact.html">Contact</a></nav><div class="header-actions"><label class="theme-switch" title="Changer le thème"><span class="icon-sun"></span><input type="checkbox" class="toggle theme-controller" value="astronomic-dark" aria-label="Activer le thème sombre" /><span class="icon-moon"></span></label><button id="sound-toggle" class="btn btn-circle btn-ghost" type="button" aria-label="Activer la musique"><span class="icon-volume-2"></span></button></div></div></header>
-    <main class="contact-main section-pad"><div class="container-shell contact-grid"><div class="contact-intro"><p class="eyebrow">Contact</p><h1>Restons en orbite</h1><p class="lead">Une question, une idée ou envie de suivre le développement? Écrivez-nous.</p></div><form id="formulaire-contact" class="card contact-form flex flex-col gap-4 max-w-xl"><label class="floating-label"><span>Votre nom</span><input type="text" name="name" placeholder="Votre nom" class="input input-bordered w-full" required /></label><label class="floating-label"><span>Courriel</span><input type="email" name="email" placeholder="Courriel" class="input input-bordered w-full" required /></label><label class="floating-label"><span>Sujet</span><input type="text" name="title" placeholder="Sujet" class="input input-bordered w-full" required /></label><label class="floating-label"><span>Message</span><textarea name="message" placeholder="Message" class="textarea textarea-bordered w-full" rows="5" required></textarea></label><button type="submit" class="btn btn-primary">Envoyer <span class="icon-send"></span></button><div id="retour-envoi" role="alert"></div></form></div></main>
-    <footer class="site-footer"><div class="container-shell footer-inner"><p>Projet étudiant réalisé par Albin Hadzic.<br />Techniques d'intégration multimédia, Collège Montmorency.<br />Non affilié aux titulaires des droits.</p><a href="./index.html">Retour à l'accueil</a></div></footer>
+<html lang="fr" data-theme="light" class="scheme-light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Contactez l'équipe Astronomic ou inscrivez-vous à l'infolettre." />
+    <title>Astronomic — Contact</title>
+  </head>
+  <body class="min-h-screen bg-base-100 text-base-content font-sans">
+    <header class="navbar sticky top-0 z-50 min-h-20 border-b border-base-content/10 bg-base-100/90 px-[max(1rem,calc((100%-1120px)/2))] backdrop-blur-xl">
+      <div class="flex-1"><a class="btn btn-ghost flex items-center gap-3 px-2 text-inherit" href="./index.html"><img class="size-13 object-contain" src="/src/assets/images/astronomic-logo.webp" alt="Astronomic" /><span class="hidden text-xs sm:inline">Astronomic</span></a></div>
+      <nav class="hidden flex-none gap-2 md:flex" aria-label="Navigation principale"><a class="btn btn-sm btn-ghost" href="./index.html">Accueil</a><a class="btn btn-sm btn-ghost" href="./jeu.html">Le jeu</a><a class="btn btn-sm btn-primary" href="./contact.html">Contact</a></nav>
+      <div class="flex flex-none items-center gap-2"><label class="flex items-center gap-2" title="Changer le thème"><span id="theme-icon-sun" class="icon-sun grid size-5 place-items-center text-xl leading-none text-primary" aria-hidden="true"></span><input type="checkbox" class="toggle toggle-primary theme-controller" value="astronomic-dark" aria-label="Activer le thème sombre" /><span id="theme-icon-moon" class="icon-moon grid size-5 place-items-center text-xl leading-none opacity-50" aria-hidden="true"></span></label><button id="sound-toggle" class="btn btn-circle btn-ghost grid place-items-center" type="button" aria-label="Activer la musique" aria-pressed="false"><span class="icon-volume-x text-xl leading-none" aria-hidden="true"></span></button></div>
+    </header>
+
+    <main class="grid min-h-[650px] place-items-center px-4 py-20">
+      <div class="container mx-auto grid max-w-5xl items-center gap-12 md:grid-cols-[0.8fr_1.2fr]">
+        <div><p class="mb-4 text-xs uppercase tracking-[.12em] text-secondary">Contact</p><h1 class="mb-5 text-3xl leading-tight sm:text-5xl font-title">Restons en orbite</h1><p class="font-sans text-lg leading-8">Une question, une idée ou envie de suivre le développement? Écrivez-nous.</p></div>
+        <form id="formulaire-contact" class="card card-border flex max-w-xl flex-col gap-4 bg-base-200 p-7 shadow-xl">
+          <label class="grid gap-2"><span>Votre nom</span><input type="text" name="name" placeholder="Votre nom" class="input input-bordered w-full" required /></label>
+          <label class="grid gap-2"><span>Courriel</span><input type="email" name="email" placeholder="Courriel" class="input input-bordered w-full" required /></label>
+          <label class="grid gap-2"><span>Sujet</span><input type="text" name="title" placeholder="Sujet" class="input input-bordered w-full" required /></label>
+          <label class="grid gap-2"><span>Message</span><textarea name="message" placeholder="Message" class="textarea textarea-bordered w-full" rows="5" required></textarea></label>
+          <button type="submit" class="btn btn-primary">Envoyer <span class="icon-send"></span></button><div id="retour-envoi" role="alert"></div>
+        </form>
+      </div>
+    </main>
+
+    <footer class="border-t border-base-content/10 bg-base-200"><div class="container mx-auto flex min-h-44 flex-col justify-center gap-6 px-4 py-8 text-xs leading-8 md:flex-row md:items-center md:justify-between"><p>Projet étudiant réalisé par Albin Hadzic.<br />Techniques d'intégration multimédia, Collège Montmorency.<br />Non affilié aux titulaires des droits.</p><a class="link link-primary" href="./index.html">Retour à l'accueil</a></div></footer>
     <audio id="ambience" loop preload="none"><source src="/src/assets/audio/musique-ambiance.mp3" type="audio/mpeg" /></audio><audio id="boing"><source src="/src/assets/audio/boing.mp3" type="audio/mpeg" /></audio>
     <script type="module" src="/src/main.js"></script>
   </body>

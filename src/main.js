@@ -1,4 +1,4 @@
-import './minimal.css'
+import './clean.css'
 import { gsapAnimations } from './gsap.js'
 import './contact.js'
 import './galerie.js'
@@ -8,19 +8,30 @@ const themeController = document.querySelector('.theme-controller')
 const savedTheme = localStorage.getItem('astronomic-theme') || localStorage.getItem('theme')
 
 function applyTheme(theme) {
-  const selectedTheme = theme === 'astronomic-dark' ? 'astronomic-dark' : 'astronomic-light'
+  const selectedTheme = theme === 'dark' || theme === 'astronomic-dark' ? 'dark' : 'light'
   html.setAttribute('data-theme', selectedTheme)
   html.dataset.theme = selectedTheme
-  if (themeController) themeController.checked = selectedTheme === 'astronomic-dark'
+  if (themeController) themeController.checked = selectedTheme === 'dark'
   localStorage.setItem('astronomic-theme', selectedTheme)
   localStorage.setItem('theme', selectedTheme)
+  html.classList.toggle('scheme-dark', selectedTheme === 'dark')
+  html.classList.toggle('scheme-light', selectedTheme === 'light')
+
+  const sunIcon = document.querySelector('#theme-icon-sun')
+  const moonIcon = document.querySelector('#theme-icon-moon')
+  if (sunIcon && moonIcon) {
+    sunIcon.classList.toggle('text-primary', selectedTheme === 'light')
+    sunIcon.classList.toggle('opacity-50', selectedTheme === 'dark')
+    moonIcon.classList.toggle('text-primary', selectedTheme === 'dark')
+    moonIcon.classList.toggle('opacity-50', selectedTheme === 'light')
+  }
 }
 
 applyTheme(savedTheme)
 
 if (themeController) {
   themeController.addEventListener('change', () => {
-    applyTheme(themeController.checked ? 'astronomic-dark' : 'astronomic-light')
+    applyTheme(themeController.checked ? 'dark' : 'light')
   })
 }
 
@@ -29,17 +40,27 @@ const soundButton = document.querySelector('#sound-toggle')
 let isPlaying = false
 
 if (soundButton && ambience) {
+  const setSoundIcon = (playing) => {
+    soundButton.innerHTML = `<span class="${playing ? 'icon-volume-2' : 'icon-volume-x'} grid size-5 place-items-center text-xl leading-none" aria-hidden="true"></span>`
+    soundButton.setAttribute('aria-pressed', String(playing))
+    soundButton.setAttribute('aria-label', playing ? 'Désactiver la musique' : 'Activer la musique')
+  }
+
+  setSoundIcon(false)
+
   soundButton.addEventListener('click', async () => {
     if (isPlaying) {
       ambience.pause()
       isPlaying = false
-      soundButton.innerHTML = '<span class="icon-volume-x"></span>'
+      setSoundIcon(false)
     } else {
       try {
         await ambience.play()
         isPlaying = true
-        soundButton.innerHTML = '<span class="icon-volume-2"></span>'
+        setSoundIcon(true)
       } catch {
+        isPlaying = false
+        setSoundIcon(false)
         soundButton.setAttribute('aria-label', 'Impossible de lire la musique')
       }
     }

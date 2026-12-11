@@ -14,11 +14,11 @@ export function gsapAnimations() {
     gsap.from('.hero-copy', { x: -40, opacity: 0, duration: .8, delay: .5 })
   }
 
-  gsap.utils.toArray('.reveal-card').forEach((card) => {
-    if (!card.closest('.launch-grid')) {
+  if (document.querySelector('main section article.card')) {
+    gsap.utils.toArray('main section article.card').forEach((card) => {
       gsap.from(card, { y: 60, opacity: 0, duration: .8, scrollTrigger: { trigger: card, start: 'top 85%', toggleActions: 'play none none none' } })
-    }
-  })
+    })
+  }
 
   if (document.querySelector('.world-card')) {
     gsap.from('.world-card', { scale: .9, opacity: 0, duration: .7, stagger: .12, scrollTrigger: { trigger: '.world-grid', start: 'top 80%' } })
@@ -76,7 +76,17 @@ export function gsapAnimations() {
   }
 
   if (document.querySelector('#mission-route')) {
-    gsap.set('.mission-checkpoint', { opacity: .55 })
+    gsap.set('#mission-dot', {
+      immediateRender: true,
+      motionPath: {
+        path: '#mission-route',
+        align: '#mission-route',
+        alignOrigin: [0.5, 0.5],
+        start: 0,
+        end: 0
+      }
+    })
+    gsap.set('.mission-1, .mission-2, .mission-3, .mission-4, .mission-5', { opacity: .55 })
 
     const mission = gsap.timeline({
       defaults: { ease: 'none' },
@@ -87,7 +97,8 @@ export function gsapAnimations() {
         pin: true,
         scrub: 1,
         snap: 'labelsDirectional',
-        invalidateOnRefresh: true
+        invalidateOnRefresh: true,
+        immediateRender: false
       }
     })
 
@@ -110,8 +121,25 @@ export function gsapAnimations() {
       .addLabel('victoire')
   }
 
+  if (document.querySelector('.hero-section .btn-primary')) {
+    gsap.to('.hero-section .btn-primary', { y: -6, repeat: -1, yoyo: true, duration: .8, ease: 'sine.inOut' })
+  }
+
+  const sprites = document.querySelectorAll('.sprite-frame')
+
+  sprites.forEach((sprite) => {
+    gsap.set(sprite, { backgroundPositionX: 0 })
+    gsap.to(sprite, {
+      y: -8,
+      duration: 1,
+      repeat: -1,
+      yoyo: true,
+      ease: 'sine.inOut'
+    })
+  })
+
   // Reduced motion accessibility rule
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    gsap.set('.reveal-card, .world-card, .game-character, #route-line, .cta-bounce, .launch-grid', { clearProps: true })
+    gsap.set('.reveal-card, .world-card, .game-character, #route-line, .cta-bounce, .launch-grid, .sprite-frame', { clearProps: true })
   }
 }
