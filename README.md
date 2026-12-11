@@ -16,6 +16,7 @@ Microsite étudiant présentant le jeu Astronomic.
 - Lucide
 - Fontsource Press Start 2P
 - EmailJS
+- PhotoSwipe
 
 ## Commandes
 
@@ -44,6 +45,7 @@ Remplacer `VOTRE_TEMPLATE_ID` dans `src/main.js` par l’ID du modèle EmailJS. 
 ## Formulaire EmailJS
 
 - Service : `service_avy9fsg`
+- Clé publique : `zd2gfTVzWbjzql6Mo`
 - Variables du modèle : `mon_sujet`, `mon_message`, `email`
 - Champs du formulaire : `courriel`, `sujet`, `message`
-- Remplacer `VOTRE_TEMPLATE_ID` dans `src/contact.js` par l'identifiant du modèle créé dans EmailJS.
+- Remplacer encore `VOTRE_TEMPLATE_ID` dans `src/contact.js` par l'identifiant du modèle créé dans EmailJS.

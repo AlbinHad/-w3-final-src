@@ -15,7 +15,9 @@ export function gsapAnimations() {
   }
 
   gsap.utils.toArray('.reveal-card').forEach((card) => {
-    gsap.from(card, { y: 60, opacity: 0, duration: .8, scrollTrigger: { trigger: card, start: 'top 85%', toggleActions: 'play none none none' } })
+    if (!card.closest('.launch-grid')) {
+      gsap.from(card, { y: 60, opacity: 0, duration: .8, scrollTrigger: { trigger: card, start: 'top 85%', toggleActions: 'play none none none' } })
+    }
   })
 
   if (document.querySelector('.world-card')) {
@@ -28,17 +30,17 @@ export function gsapAnimations() {
   }
 
   if (document.querySelector('#route-line')) {
+    gsap.set('.route-label', { opacity: 1, y: 0 })
+
     gsap.timeline({
       scrollTrigger: {
         trigger: '.svg-section',
-        start: 'top top',
-        end: '+=900',
-        pin: true,
-        scrub: 1,
+        start: 'top 80%',
+        toggleActions: 'play none none none'
       }
     })
-      .fromTo('#route-line', { drawSVG: '0%', visibility: 'visible' }, { drawSVG: '100%', duration: 4, ease: 'none' })
-      .fromTo('#route-dot', { motionPath: { path: '#route-line', align: '#route-line', alignOrigin: [0.5, 0.5], start: 0, end: 0 } }, { motionPath: { path: '#route-line', align: '#route-line', alignOrigin: [0.5, 0.5], start: 0, end: 1 }, duration: 4, ease: 'none' }, '<')
+      .fromTo('#route-line', { drawSVG: '0%', visibility: 'visible' }, { drawSVG: '100%', duration: 2.2, ease: 'power2.inOut' })
+      .from('.route-label', { y: 24, opacity: 0, duration: .6, stagger: .12 }, '-=.8')
   }
 
   if (document.querySelector('.cta-bounce')) {
@@ -50,11 +52,62 @@ export function gsapAnimations() {
       scrollTrigger: {
         trigger: '.launch-section',
         start: 'top 75%',
-        toggleActions: 'play none none reverse'
+        toggleActions: 'play none none none'
       }
     })
-      .from('.launch-section .section-heading', { y: -30, opacity: 0, duration: .6 })
-      .from('.launch-grid .info-card', { y: 50, opacity: 0, duration: .7, stagger: .15 }, '-=.2')
+      .from('.launch-section .section-heading', { y: -30, opacity: 0, duration: .8 })
+      .from('.launch-grid .info-card', { y: 40, opacity: 0, duration: 1, stagger: .25 }, '-=.3')
+  }
+
+  if (document.querySelector('.map-card')) {
+    gsap.from('.map-card', {
+      y: 70,
+      opacity: 0,
+      scale: .96,
+      duration: .8,
+      stagger: .12,
+      ease: 'power2.out',
+      scrollTrigger: {
+        trigger: '.maps-grid',
+        start: 'top 82%',
+        toggleActions: 'play none none none'
+      }
+    })
+  }
+
+  if (document.querySelector('#mission-route')) {
+    gsap.set('.mission-checkpoint', { opacity: .55 })
+
+    const mission = gsap.timeline({
+      defaults: { ease: 'none' },
+      scrollTrigger: {
+        trigger: '.svg-section',
+        start: 'top top',
+        end: '+=2400',
+        pin: true,
+        scrub: 1,
+        snap: 'labelsDirectional',
+        invalidateOnRefresh: true
+      }
+    })
+
+    mission
+      .addLabel('départ')
+      .to('#mission-dot', { motionPath: { path: '#mission-route', align: '#mission-route', alignOrigin: [0.5, 0.5], start: 0, end: .20 }, duration: 1 })
+      .to('.mission-1', { opacity: 1, borderColor: '#facc15', duration: .25 }, '<')
+      .addLabel('pastèques')
+      .to('#mission-dot', { motionPath: { path: '#mission-route', align: '#mission-route', alignOrigin: [0.5, 0.5], start: .20, end: .40 }, duration: 1 })
+      .to('.mission-2', { opacity: 1, borderColor: '#facc15', duration: .25 }, '<')
+      .addLabel('boost')
+      .to('#mission-dot', { motionPath: { path: '#mission-route', align: '#mission-route', alignOrigin: [0.5, 0.5], start: .40, end: .60 }, duration: 1 })
+      .to('.mission-3', { opacity: 1, borderColor: '#facc15', duration: .25 }, '<')
+      .addLabel('clé')
+      .to('#mission-dot', { motionPath: { path: '#mission-route', align: '#mission-route', alignOrigin: [0.5, 0.5], start: .60, end: .80 }, duration: 1 })
+      .to('.mission-4', { opacity: 1, borderColor: '#facc15', duration: .25 }, '<')
+      .addLabel('cochons')
+      .to('#mission-dot', { motionPath: { path: '#mission-route', align: '#mission-route', alignOrigin: [0.5, 0.5], start: .80, end: 1 }, duration: 1 })
+      .to('.mission-5', { opacity: 1, borderColor: '#facc15', boxShadow: '0 0 24px #facc15', duration: .25 }, '<')
+      .addLabel('victoire')
   }
 
   // Reduced motion accessibility rule

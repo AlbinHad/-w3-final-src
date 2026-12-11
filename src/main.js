@@ -1,23 +1,26 @@
-import './style.css'
+import './minimal.css'
 import { gsapAnimations } from './gsap.js'
 import './contact.js'
+import './galerie.js'
 
 const html = document.documentElement
 const themeController = document.querySelector('.theme-controller')
-const savedTheme = localStorage.getItem('theme')
+const savedTheme = localStorage.getItem('astronomic-theme') || localStorage.getItem('theme')
 
-if (savedTheme === 'astronomic-dark') {
-  html.dataset.theme = 'astronomic-dark'
-  if (themeController) themeController.checked = true
-} else {
-  html.dataset.theme = 'astronomic-light'
+function applyTheme(theme) {
+  const selectedTheme = theme === 'astronomic-dark' ? 'astronomic-dark' : 'astronomic-light'
+  html.setAttribute('data-theme', selectedTheme)
+  html.dataset.theme = selectedTheme
+  if (themeController) themeController.checked = selectedTheme === 'astronomic-dark'
+  localStorage.setItem('astronomic-theme', selectedTheme)
+  localStorage.setItem('theme', selectedTheme)
 }
+
+applyTheme(savedTheme)
 
 if (themeController) {
   themeController.addEventListener('change', () => {
-    const theme = themeController.checked ? 'astronomic-dark' : 'astronomic-light'
-    html.dataset.theme = theme
-    localStorage.setItem('theme', theme)
+    applyTheme(themeController.checked ? 'astronomic-dark' : 'astronomic-light')
   })
 }
 

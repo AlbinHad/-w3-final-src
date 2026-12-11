@@ -6,7 +6,7 @@ if (formulaire) {
   emailjs.init({ publicKey: 'zd2gfTVzWbjzql6Mo' })
 
   const SERVICE_ID = 'service_avy9fsg'
-  const TEMPLATE_ID = 'VOTRE_TEMPLATE_ID'
+  const TEMPLATE_ID = 'template_1wuzb0n'
 
   const bouton = formulaire.querySelector("button[type='submit']")
   const retour = document.querySelector('#retour-envoi')
@@ -16,15 +16,16 @@ if (formulaire) {
     bouton.disabled = true
 
     const templateParams = {
-      mon_sujet: formulaire.sujet.value,
-      mon_message: formulaire.message.value,
-      email: formulaire.courriel.value,
+      name: formulaire.name.value,
+      email: formulaire.email.value,
+      title: formulaire.title.value,
+      message: formulaire.message.value,
     }
 
     emailjs.send(SERVICE_ID, TEMPLATE_ID, templateParams)
       .then(() => {
         retour.className = 'alert alert-success'
-        retour.textContent = 'Merci ! Votre message a bien été envoyé.'
+        retour.textContent = 'Ton message a bien été envoyé !'
         formulaire.reset()
 
         const boing = document.querySelector('#boing')
@@ -35,7 +36,7 @@ if (formulaire) {
       })
       .catch(() => {
         retour.className = 'alert alert-error'
-        retour.textContent = "Oups ! L'envoi a échoué. Veuillez réessayer plus tard."
+        retour.textContent = "Une erreur s'est produite. Ton message n'a pas pu être envoyé."
       })
       .finally(() => {
         bouton.disabled = false

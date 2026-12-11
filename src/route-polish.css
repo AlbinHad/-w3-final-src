@@ -1,0 +1,63 @@
+/* Améliorations finales du héros et de la route des étoiles */
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 620px;
+  margin-left: 32%;
+  width: min(620px, 58vw);
+  text-align: center;
+}
+.hero-content .eyebrow,
+.hero-content h1 { display: none; }
+.hero-logo {
+  display: block;
+  width: min(520px, 48vw);
+  max-height: 300px;
+  object-fit: contain;
+  margin: 0 auto 22px;
+  filter: drop-shadow(0 18px 22px rgb(0 0 0 / .38));
+}
+.hero-copy { max-width: 520px; text-align: center; }
+
+.svg-section { min-height: 620px; }
+.route-window {
+  min-height: 520px;
+  height: 520px;
+  overflow: hidden;
+  border: 1px solid color-mix(in oklch, var(--color-base-content) 12%, transparent);
+  box-shadow: inset 0 0 80px rgb(15 23 42 / .10);
+}
+.route-svg {
+  width: 100%;
+  height: 420px;
+  max-height: 420px;
+  overflow: visible;
+}
+.route-label rect {
+  fill: var(--color-base-100);
+  stroke: var(--color-primary);
+  stroke-width: 3;
+  filter: drop-shadow(0 8px 12px rgb(0 0 0 / .22));
+}
+.route-label text {
+  fill: var(--color-base-content);
+  font-family: "Press Start 2P", monospace;
+  font-size: 13px;
+}
+
+@media (max-width: 900px) {
+  .hero-content { margin-inline: auto; width: 72vw; }
+  .hero-logo { width: min(420px, 68vw); }
+  .svg-section { min-height: 500px; }
+  .route-window { min-height: 380px; height: 380px; }
+  .route-svg { height: 340px; }
+  .route-label text { font-size: 11px; }
+}
+@media (max-width: 560px) {
+  .hero-content { margin-inline: auto; width: calc(100% - 32px); }
+  .hero-logo { width: 260px; max-height: 180px; }
+  .route-window { min-height: 320px; height: 320px; }
+  .route-svg { height: 300px; min-width: 680px; }
+}
