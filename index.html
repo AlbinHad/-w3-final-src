@@ -7,31 +7,41 @@
     <title>Astronomic — Accueil</title>
   </head>
   <body class="min-h-screen bg-base-100 text-base-content font-sans">
-    <header class="navbar sticky top-0 z-50 min-h-20 border-b border-base-content/10 bg-base-100/90 px-[max(1rem,calc((100%-1120px)/2))] backdrop-blur-xl">
+    <header class="navbar sticky top-0 z-50 min-h-24 w-full border-b border-base-content/10 bg-base-100/90 px-4 backdrop-blur-xl md:px-8 lg:px-12">
       <div class="flex-1">
-        <a class="btn btn-ghost flex items-center gap-3 px-2 text-inherit" href="./index.html" aria-label="Accueil Astronomic">
-          <img class="size-13 object-contain" src="/src/assets/images/astronomic-logo.webp" alt="Astronomic" />
-          <span class="hidden text-xs sm:inline">Astronomic</span>
+        <a class="btn btn-ghost h-20 px-1 hover:bg-transparent" href="./index.html" aria-label="Accueil Astronomic">
+          <img class="h-16 w-44 object-contain" src="/src/assets/images/astronomic-logo.webp" alt="Astronomic" />
         </a>
       </div>
-      <nav class="hidden flex-none gap-2 md:flex" aria-label="Navigation principale">
+
+      <nav class="hidden items-center gap-2 md:flex" aria-label="Navigation principale">
         <a class="btn btn-sm btn-primary" href="./index.html">Accueil</a>
         <a class="btn btn-sm btn-ghost" href="./jeu.html">Le jeu</a>
         <a class="btn btn-sm btn-ghost" href="./contact.html">Contact</a>
       </nav>
-      <div class="flex flex-none items-center gap-2">
+
+      <div class="ml-4 flex flex-none items-center gap-2">
         <label class="flex items-center gap-2" title="Changer le thème">
           <span id="theme-icon-sun" class="icon-sun grid size-5 place-items-center text-xl leading-none text-primary" aria-hidden="true"></span>
           <input type="checkbox" class="toggle toggle-primary theme-controller" value="astronomic-dark" aria-label="Activer le thème sombre" />
           <span id="theme-icon-moon" class="icon-moon grid size-5 place-items-center text-xl leading-none opacity-50" aria-hidden="true"></span>
         </label>
         <button id="sound-toggle" class="btn btn-circle btn-ghost grid place-items-center" type="button" aria-label="Activer la musique" aria-pressed="false"><span class="icon-volume-x text-xl leading-none" aria-hidden="true"></span></button>
+
+        <div class="dropdown dropdown-end md:hidden">
+          <button class="btn btn-circle btn-ghost" type="button" aria-label="Ouvrir le menu"><span class="icon-menu text-xl leading-none" aria-hidden="true"></span></button>
+          <ul tabindex="0" class="menu dropdown-content mt-3 w-52 rounded-box border border-base-content/10 bg-base-100 p-2 shadow-xl">
+            <li><a class="active" href="./index.html">Accueil</a></li>
+            <li><a href="./jeu.html">Le jeu</a></li>
+            <li><a href="./contact.html">Contact</a></li>
+          </ul>
+        </div>
       </div>
     </header>
 
     <main>
       <section class="relative isolate grid min-h-[620px] place-items-center overflow-hidden">
-        <video class="absolute inset-0 -z-20 size-full object-cover" autoplay muted loop playsinline aria-hidden="true"><source src="/src/assets/videos/ambiance-bulles.mp4" type="video/mp4" /></video>
+        <video class="absolute inset-0 -z-20 size-full object-cover" autoplay muted loop playsinline aria-hidden="true"><source src="/src/assets/videos/astronomic-hero.mp4" type="video/mp4" /></video>
         <div class="absolute inset-0 -z-10 bg-gradient-to-r from-[oklch(16%_0.08_270/.92)] to-[oklch(16%_0.08_270/.35)]"></div>
         <div class="container mx-auto flex min-h-[620px] max-w-3xl flex-col items-center justify-center px-4 text-center">
           <img class="mb-5 w-[min(520px,48vw)] max-h-[300px] object-contain drop-shadow-2xl" src="/src/assets/images/astronomic-logo.webp" alt="Logo Astronomic" />

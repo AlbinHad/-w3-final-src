@@ -18,11 +18,6 @@
   image-rendering: pixelated;
 }
 
-.sprite-astronaute {
-  background-image: url('/src/assets/images/astronaute.png');
-  background-size: 1320px 120px;
-}
-
 .sprite-melon {
   background-image: url('/src/assets/images/melon.png');
   background-size: 2040px 120px;

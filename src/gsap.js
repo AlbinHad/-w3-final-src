@@ -16,7 +16,9 @@ export function gsapAnimations() {
 
   if (document.querySelector('main section article.card')) {
     gsap.utils.toArray('main section article.card').forEach((card) => {
-      gsap.from(card, { y: 60, opacity: 0, duration: .8, scrollTrigger: { trigger: card, start: 'top 85%', toggleActions: 'play none none none' } })
+      if (!card.classList.contains('mission-1') && !card.classList.contains('mission-2') && !card.classList.contains('mission-3') && !card.classList.contains('mission-4') && !card.classList.contains('mission-5')) {
+        gsap.from(card, { y: 60, opacity: 0, duration: .8, scrollTrigger: { trigger: card, start: 'top 85%', toggleActions: 'play none none none' } })
+      }
     })
   }
 
@@ -24,9 +26,12 @@ export function gsapAnimations() {
     gsap.from('.world-card', { scale: .9, opacity: 0, duration: .7, stagger: .12, scrollTrigger: { trigger: '.world-grid', start: 'top 80%' } })
   }
 
-  if (document.querySelector('.game-character')) {
-    gsap.from('.game-character', { y: 180, opacity: 0, duration: 1.2, ease: 'bounce.out' })
-    gsap.to('.game-portal', { y: -12, repeat: -1, yoyo: true, duration: 1.4, ease: 'sine.inOut' })
+  if (document.querySelector('.game-character') && document.querySelector('.game-portal')) {
+    gsap.timeline({ repeat: -1, repeatDelay: 1 })
+      .set('.game-character', { opacity: 1, x: 0 })
+      .to('.game-portal', { scale: 1.35, duration: 1, ease: 'power2.out' })
+      .to('.game-character', { x: 140, duration: 1.2, ease: 'power2.inOut' }, '-=0.5')
+      .to('.game-character', { opacity: 0, duration: .6, ease: 'power1.out' }, '-=0.2')
   }
 
   if (document.querySelector('#route-line')) {
@@ -48,15 +53,22 @@ export function gsapAnimations() {
   }
 
   if (document.querySelector('.launch-grid')) {
+    gsap.set('.launch-section h2, .launch-grid article.card', {
+      y: 70,
+      opacity: 0
+    })
+
     gsap.timeline({
       scrollTrigger: {
-        trigger: '.launch-section',
-        start: 'top 75%',
+        trigger: '.launch-grid',
+        start: 'top 90%',
         toggleActions: 'play none none none'
       }
     })
-      .from('.launch-section .section-heading', { y: -30, opacity: 0, duration: .8 })
-      .from('.launch-grid .info-card', { y: 40, opacity: 0, duration: 1, stagger: .25 }, '-=.3')
+      .to('.launch-section h2', { y: 0, opacity: 1, duration: 1.2, ease: 'back.out(1.5)' })
+      .to('.launch-grid article.card:nth-child(1)', { y: 0, opacity: 1, duration: 1, ease: 'power2.out' }, '-=0.8')
+      .to('.launch-grid article.card:nth-child(2)', { y: 0, opacity: 1, duration: 1, ease: 'power2.out' }, '-=0.7')
+      .to('.launch-grid article.card:nth-child(3)', { y: 0, opacity: 1, duration: 1, ease: 'power2.out' }, '-=0.7')
   }
 
   if (document.querySelector('.map-card')) {
@@ -86,7 +98,11 @@ export function gsapAnimations() {
         end: 0
       }
     })
-    gsap.set('.mission-1, .mission-2, .mission-3, .mission-4, .mission-5', { opacity: .55 })
+    gsap.set('.mission-1', { opacity: 1 })
+    gsap.set('.mission-2', { opacity: .2 })
+    gsap.set('.mission-3', { opacity: .2 })
+    gsap.set('.mission-4', { opacity: .2 })
+    gsap.set('.mission-5', { opacity: .2 })
 
     const mission = gsap.timeline({
       defaults: { ease: 'none' },
@@ -105,19 +121,18 @@ export function gsapAnimations() {
     mission
       .addLabel('départ')
       .to('#mission-dot', { motionPath: { path: '#mission-route', align: '#mission-route', alignOrigin: [0.5, 0.5], start: 0, end: .20 }, duration: 1 })
-      .to('.mission-1', { opacity: 1, borderColor: '#facc15', duration: .25 }, '<')
       .addLabel('pastèques')
       .to('#mission-dot', { motionPath: { path: '#mission-route', align: '#mission-route', alignOrigin: [0.5, 0.5], start: .20, end: .40 }, duration: 1 })
-      .to('.mission-2', { opacity: 1, borderColor: '#facc15', duration: .25 }, '<')
+      .to('.mission-2', { opacity: 1, borderColor: '#facc15', duration: 1 }, '<')
       .addLabel('boost')
       .to('#mission-dot', { motionPath: { path: '#mission-route', align: '#mission-route', alignOrigin: [0.5, 0.5], start: .40, end: .60 }, duration: 1 })
-      .to('.mission-3', { opacity: 1, borderColor: '#facc15', duration: .25 }, '<')
+      .to('.mission-3', { opacity: 1, borderColor: '#facc15', duration: 1 }, '<')
       .addLabel('clé')
       .to('#mission-dot', { motionPath: { path: '#mission-route', align: '#mission-route', alignOrigin: [0.5, 0.5], start: .60, end: .80 }, duration: 1 })
-      .to('.mission-4', { opacity: 1, borderColor: '#facc15', duration: .25 }, '<')
+      .to('.mission-4', { opacity: 1, borderColor: '#facc15', duration: 1 }, '<')
       .addLabel('cochons')
       .to('#mission-dot', { motionPath: { path: '#mission-route', align: '#mission-route', alignOrigin: [0.5, 0.5], start: .80, end: 1 }, duration: 1 })
-      .to('.mission-5', { opacity: 1, borderColor: '#facc15', boxShadow: '0 0 24px #facc15', duration: .25 }, '<')
+      .to('.mission-5', { opacity: 1, borderColor: '#facc15', boxShadow: '0 0 24px #facc15', duration: 1 }, '<')
       .addLabel('victoire')
   }
 
