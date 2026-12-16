@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="fr" data-theme="light" class="scheme-light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Astronomic, un jeu de plateforme fantastique." />
+    <title>Astronomic — Accueil</title>
+    <script type="module" crossorigin src="./assets/main-CPheHdgy.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/main-DLhV2SuA.css">
+  </head>
+  <body class="min-h-screen bg-base-100 text-base-content font-sans">
+    <header
+      class="navbar sticky top-0 z-50 min-h-24 w-full border-b border-base-content/10 bg-base-100/90 px-4 backdrop-blur-xl md:px-8 lg:px-12"
+    >
+      <div class="navbar-start">
+        <a class="btn btn-ghost h-20 px-1 hover:bg-transparent" href="./index.html" aria-label="Accueil Astronomic">
+          <img class="h-16 w-44 object-contain" src="./assets/astronomic-logo-C3wd03cZ.webp" alt="Astronomic" />
+        </a>
+      </div>
+
+      <nav
+        class="navbar-center absolute left-1/2 hidden -translate-x-1/2 items-center gap-2 md:flex"
+        aria-label="Navigation principale"
+      >
+        <a class="btn btn-sm btn-primary text-sm" href="./index.html">Accueil</a>
+        <a class="btn btn-sm btn-ghost text-sm" href="./jeu.html">Le jeu</a>
+        <a class="btn btn-sm btn-ghost text-sm" href="./contact.html">Contact</a>
+      </nav>
+
+      <div class="navbar-end ml-4 flex flex-none items-center justify-end gap-2">
+        <label class="flex items-center gap-2" title="Changer le thème">
+          <span
+            id="theme-icon-sun"
+            class="icon-sun grid size-5 place-items-center text-xl leading-none text-primary"
+            aria-hidden="true"
+          ></span>
+          <input
+            type="checkbox"
+            class="toggle toggle-primary theme-controller"
+            value="astronomic-dark"
+            aria-label="Activer le thème sombre"
+          />
+          <span
+            id="theme-icon-moon"
+            class="icon-moon grid size-5 place-items-center text-xl leading-none opacity-50"
+            aria-hidden="true"
+          ></span>
+        </label>
+        <button
+          id="sound-toggle"
+          class="btn btn-circle btn-ghost grid place-items-center"
+          type="button"
+          aria-label="Activer la musique"
+          aria-pressed="false"
+        >
+          <span class="icon-volume-x text-xl leading-none" aria-hidden="true"></span>
+        </button>
+
+        <div class="dropdown dropdown-end md:hidden">
+          <button class="btn btn-circle btn-ghost" type="button" aria-label="Ouvrir le menu">
+            <span class="icon-menu text-xl leading-none" aria-hidden="true"></span>
+          </button>
+          <ul
+            tabindex="0"
+            class="menu dropdown-content mt-3 w-52 rounded-box border border-base-content/10 bg-base-100 p-2 shadow-xl"
+          >
+            <li><a class="active" href="./index.html">Accueil</a></li>
+            <li><a href="./jeu.html">Le jeu</a></li>
+            <li><a href="./contact.html">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="relative isolate grid min-h-[620px] place-items-center overflow-hidden">
+        <video class="absolute inset-0 -z-20 size-full object-cover" autoplay muted loop playsinline aria-hidden="true">
+          <source src="./assets/astronomic-debut-BhpJmGIk.mp4" type="video/mp4" />
+        </video>
+        <div
+          class="absolute inset-0 -z-10 bg-gradient-to-r from-[oklch(16%_0.08_270/.92)] to-[oklch(16%_0.08_270/.35)]"
+        ></div>
+        <div
+          class="container mx-auto flex min-h-[620px] max-w-3xl flex-col items-center justify-center px-4 text-center"
+        >
+          <img
+            class="mb-5 w-[min(520px,48vw)] max-h-[300px] object-contain drop-shadow-2xl"
+            src="./assets/astronomic-logo-C3wd03cZ.webp"
+            alt="Logo Astronomic"
+          />
+          <p class="mb-5 max-w-xl text-sm leading-7 text-white sm:text-base">
+            Astronomic est un jeu de plateforme hardcore où tu dois contrôler tes glissades, combiner les bonnes touches
+            et sauter au bon moment. Un seul faux mouvement peut te faire tomber.
+          </p>
+          <p class="mb-4 text-base font-bold text-white drop-shadow-lg">Seras-tu à la hauteur du défi ?</p>
+          <div class="mb-6 flex flex-wrap justify-center gap-2" aria-label="Caractéristiques du jeu">
+            <span class="badge badge-lg border-white/75 bg-slate-900/45 text-white">Plateforme hardcore</span>
+            <span class="badge badge-lg border-white/75 bg-slate-900/45 text-white">Précision et timing</span>
+            <span class="badge badge-lg border-white/75 bg-slate-900/45 text-white">Pixel art 2D</span>
+          </div>
+          <a class="btn btn-primary btn-lg" href="./jeu.html"
+            >Découvrir le jeu <span class="icon-arrow-right"></span
+          ></a>
+        </div>
+      </section>
+
+      <section class="py-20 pb-12">
+        <div class="container mx-auto px-4">
+          <div class="mb-10 text-center prose prose-sm mx-auto">
+            <p class="text-secondary text-xs uppercase tracking-[.12em]">Lancement</p>
+            <h2 class="mt-3 text-2xl sm:text-4xl font-title">Prêt pour le décollage</h2>
+          </div>
+          <div class="grid gap-5 md:grid-cols-3">
+            <article class="card card-border bg-base-200 shadow-xl">
+              <div class="card-body prose prose-sm">
+                <div
+                  class="grid size-14 place-items-center rounded-2xl bg-primary text-primary-content icon-calendar-days"
+                ></div>
+                <h3 class="card-title text-sm font-title">Date de sortie</h3>
+                <p class="text-lg leading-7">Automne 2027</p>
+              </div>
+            </article>
+            <article class="card card-border bg-base-200 shadow-xl">
+              <div class="card-body prose prose-sm">
+                <div
+                  class="grid size-14 place-items-center rounded-2xl bg-primary text-primary-content icon-monitor"
+                ></div>
+                <h3 class="card-title text-sm font-title">Plateformes</h3>
+                <p class="text-lg leading-7">Windows · macOS · Web</p>
+              </div>
+            </article>
+            <article class="card card-border bg-base-200 shadow-xl">
+              <div class="card-body prose prose-sm">
+                <div
+                  class="grid size-14 place-items-center rounded-2xl bg-primary text-primary-content icon-gamepad-2"
+                ></div>
+                <h3 class="card-title text-sm font-title">Mode</h3>
+                <p class="text-lg leading-7">Solo · plateformes</p>
+              </div>
+            </article>
+          </div>
+          <div class="mt-12 flex h-[165px] items-center justify-center sm:h-[248px] lg:h-[330px]">
+            <iframe
+              id="itch-widget-light"
+              class="block scale-100 sm:scale-150 lg:scale-200"
+              frameborder="0"
+              src="https://itch.io/embed/5629040?bg_color=ffffff&amp;text_color=18181b&amp;border_width=0&amp;link_color=fae45b&amp;border_color=ffffff"
+              width="206"
+              height="165"
+              ><a href="https://mbnks.itch.io/astronomic">Astronomic by mbnks</a></iframe
+            >
+            <iframe
+              id="itch-widget-dark"
+              class="hidden scale-100 sm:scale-150 lg:scale-200"
+              frameborder="0"
+              src="https://itch.io/embed/5629040?bg_color=1d232a&amp;text_color=ecf9ff&amp;border_width=0&amp;link_color=fae45b&amp;border_color=1d232a"
+              width="206"
+              height="165"
+              ><a href="https://mbnks.itch.io/astronomic">Astronomic by mbnks</a></iframe
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-base-content/10 bg-base-200">
+      <div
+        class="container mx-auto flex min-h-44 flex-col justify-center gap-6 px-4 py-8 text-xs leading-8 md:flex-row md:items-center md:justify-between"
+      >
+        <p>
+          Projet étudiant réalisé par Albin Hadzic.<br />Techniques d'intégration multimédia, Collège Montmorency.<br />Non
+          affilié aux titulaires des droits.
+        </p>
+        <a class="link link-primary" href="./contact.html">Nous contacter</a>
+      </div>
+    </footer>
+    <audio id="ambience" loop preload="none">
+      <source src="./assets/musique-ambiance-Dd7sykrS.mp3" type="audio/mpeg" />
+    </audio>
+    <audio id="boing">
+      <source src="./assets/boing-DidbelDL.mp3" type="audio/mpeg" />
+    </audio>
+  </body>
+</html>
