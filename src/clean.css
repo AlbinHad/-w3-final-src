@@ -18,17 +18,22 @@
   image-rendering: pixelated;
 }
 
+.sprite-astronaute {
+  background-image: url("/src/assets/images/astronaute.webp");
+  background-size: 1320px 120px;
+}
+
 .sprite-melon {
-  background-image: url('/src/assets/images/melon.png');
+  background-image: url("/src/assets/images/melon.webp");
   background-size: 2040px 120px;
 }
 
 .sprite-cochon {
-  background-image: url('/src/assets/images/cochon-vert.png');
+  background-image: url("/src/assets/images/cochon-vert.webp");
   background-size: 1296px 120px;
 }
 
 .sprite-ananas {
-  background-image: url('/src/assets/images/ananas.png');
+  background-image: url("/src/assets/images/ananas.webp");
   background-size: 2040px 120px;
 }
