@@ -1,10 +1,9 @@
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { DrawSVGPlugin } from "gsap/DrawSVGPlugin";
 import { MotionPathPlugin } from "gsap/MotionPathPlugin";
 import { SplitText } from "gsap/SplitText";
 
-gsap.registerPlugin(ScrollTrigger, DrawSVGPlugin, MotionPathPlugin, SplitText);
+gsap.registerPlugin(ScrollTrigger, MotionPathPlugin, SplitText);
 
 export function gsapAnimations() {
   if (document.querySelector("#mission-title")) {
@@ -22,15 +21,10 @@ export function gsapAnimations() {
     });
   }
 
-  if (document.querySelector("main section article.card")) {
-    document.querySelectorAll("main section article.card").forEach((card) => {
-      if (
-        !card.classList.contains("mission-1") &&
-        !card.classList.contains("mission-2") &&
-        !card.classList.contains("mission-3") &&
-        !card.classList.contains("mission-4") &&
-        !card.classList.contains("mission-5")
-      ) {
+  if (document.querySelector("main section:not(.svg-section) article.card")) {
+    document
+      .querySelectorAll("main section:not(.svg-section) article.card")
+      .forEach((card) => {
         gsap.from(card, {
           y: 60,
           opacity: 0,
@@ -41,8 +35,7 @@ export function gsapAnimations() {
             toggleActions: "play none none none",
           },
         });
-      }
-    });
+      });
   }
 
   if (

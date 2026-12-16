@@ -7,55 +7,22 @@
     <title>Astronomic — Le jeu</title>
   </head>
   <body class="min-h-screen bg-base-100 text-base-content font-sans">
-    <header
-      class="navbar sticky top-0 z-50 min-h-24 w-full border-b border-base-content/10 bg-base-100/90 px-4 backdrop-blur-xl md:px-8 lg:px-12"
-    >
+    <header class="navbar sticky top-0 z-50 min-h-24 w-full border-b border-base-content/10 bg-base-100/90 px-4 backdrop-blur-xl md:px-8 lg:px-12">
       <div class="navbar-start">
-        <a class="btn btn-ghost h-20 px-1 hover:bg-transparent" href="./index.html" aria-label="Accueil Astronomic"
-          ><img class="h-16 w-44 object-contain" src="/src/assets/images/astronomic-logo.webp" alt="Astronomic"
-        /></a>
+        <a class="btn btn-ghost h-20 px-1 hover:bg-transparent" href="./index.html" aria-label="Accueil Astronomic"><img class="h-16 w-44 object-contain" src="/src/assets/images/astronomic-logo.webp" alt="Astronomic" /></a>
       </div>
-      <nav
-        class="navbar-center absolute left-1/2 hidden -translate-x-1/2 items-center gap-2 md:flex"
-        aria-label="Navigation principale"
-      >
-        <a class="btn btn-sm btn-ghost text-sm" href="./index.html">Accueil</a
-        ><a class="btn btn-sm btn-primary text-sm" href="./jeu.html">Le jeu</a
-        ><a class="btn btn-sm btn-ghost text-sm" href="./contact.html">Contact</a>
+      <nav class="navbar-center absolute left-1/2 hidden -translate-x-1/2 items-center gap-2 md:flex" aria-label="Navigation principale">
+        <a class="btn btn-sm btn-ghost text-sm" href="./index.html">Accueil</a><a class="btn btn-sm btn-primary text-sm" href="./jeu.html">Le jeu</a><a class="btn btn-sm btn-ghost text-sm" href="./contact.html">Contact</a>
       </nav>
       <div class="navbar-end ml-4 flex flex-none items-center justify-end gap-2">
-        <label class="flex items-center gap-2" title="Changer le thème"
-          ><span
-            id="theme-icon-sun"
-            class="icon-sun grid size-5 place-items-center text-xl leading-none text-primary"
-            aria-hidden="true"
-          ></span
-          ><input
-            type="checkbox"
-            class="toggle toggle-primary theme-controller"
-            value="astronomic-dark"
-            aria-label="Activer le thème sombre" /><span
-            id="theme-icon-moon"
-            class="icon-moon grid size-5 place-items-center text-xl leading-none opacity-50"
-            aria-hidden="true"
-          ></span></label
-        ><button
-          id="sound-toggle"
-          class="btn btn-circle btn-ghost grid place-items-center"
-          type="button"
-          aria-label="Activer la musique"
-          aria-pressed="false"
-        >
+        <label class="flex items-center gap-2" title="Changer le thème"><span id="theme-icon-sun" class="icon-sun grid size-5 place-items-center text-xl leading-none text-primary" aria-hidden="true"></span><input type="checkbox" class="toggle toggle-primary theme-controller" value="astronomic-dark" aria-label="Activer le thème sombre" /><span id="theme-icon-moon" class="icon-moon grid size-5 place-items-center text-xl leading-none opacity-50" aria-hidden="true"></span></label><button id="sound-toggle" class="btn btn-circle btn-ghost grid place-items-center" type="button" aria-label="Activer la musique" aria-pressed="false">
           <span class="icon-volume-x text-xl leading-none" aria-hidden="true"></span>
         </button>
         <div class="dropdown dropdown-end md:hidden">
           <button class="btn btn-circle btn-ghost" type="button" aria-label="Ouvrir le menu">
             <span class="icon-menu text-xl leading-none" aria-hidden="true"></span>
           </button>
-          <ul
-            tabindex="0"
-            class="menu dropdown-content mt-3 w-52 rounded-box border border-base-content/10 bg-base-100 p-2 shadow-xl"
-          >
+          <ul tabindex="0" class="menu dropdown-content mt-3 w-52 rounded-box border border-base-content/10 bg-base-100 p-2 shadow-xl">
             <li><a href="./index.html">Accueil</a></li>
             <li><a class="active" href="./jeu.html">Le jeu</a></li>
             <li><a href="./contact.html">Contact</a></li>
@@ -63,7 +30,6 @@
         </div>
       </div>
     </header>
-
     <main>
       <section class="overflow-hidden bg-gradient-to-br from-base-200 to-base-100 py-20">
         <div class="container mx-auto grid min-h-[430px] items-center gap-10 px-4 md:grid-cols-2">
@@ -76,21 +42,10 @@
             </p>
           </div>
           <div class="relative grid min-h-[380px] place-items-center">
-            <img
-              class="game-character absolute z-10 left-[18%] size-[120px] object-contain [image-rendering:pixelated]"
-              src="/src/assets/images/hero-character-frame.webp"
-              alt="Astronaute Astronomic"
-              loading="lazy"
-            /><img
-              class="game-portal size-[120px] object-contain [image-rendering:pixelated]"
-              src="/src/assets/images/portal-sprite-frame.webp"
-              alt="Portail dimensionnel"
-              loading="lazy"
-            />
+            <img class="game-character absolute z-10 left-[18%] size-[120px] object-contain [image-rendering:pixelated]" src="/src/assets/images/hero-character-frame.webp" alt="Astronaute Astronomic" loading="lazy" /><img class="game-portal size-[120px] object-contain [image-rendering:pixelated]" src="/src/assets/images/portal-sprite-frame.webp" alt="Portail dimensionnel" loading="lazy" />
           </div>
         </div>
       </section>
-
       <section id="univers" class="bg-base-200 py-20">
         <div class="container mx-auto px-4">
           <div class="mb-10 text-center">
@@ -98,53 +53,36 @@
             <h2 class="text-2xl sm:text-4xl font-title">Bien plus qu'une aventure spatiale</h2>
           </div>
           <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            <article
-              class="card card-border min-h-90 items-center bg-base-100 px-6 py-8 text-center shadow-xl font-title"
-            >
+            <article class="card card-border min-h-90 items-center bg-base-100 px-6 py-8 text-center shadow-xl font-title">
               <div class="sprite-frame sprite-astronaute mb-6" role="img" aria-label="Astronaute Astronomic"></div>
               <h3 class="mb-3 text-sm">L'astronaute</h3>
-              <p class="font-sans text-lg leading-7">
-                Incarne un explorateur spatial et pars à la découverte de six mondes remplis de défis et de surprises.
-              </p>
+              <p class="font-sans text-lg leading-7">Incarne un explorateur spatial et pars à la découverte de six mondes remplis de défis et de surprises.</p>
             </article>
-            <article
-              class="card card-border min-h-90 items-center bg-base-100 px-6 py-8 text-center shadow-xl font-title"
-            >
+            <article class="card card-border min-h-90 items-center bg-base-100 px-6 py-8 text-center shadow-xl font-title">
               <div class="sprite-frame sprite-melon mb-6" role="img" aria-label="Pastèque Astronomic"></div>
               <h3 class="mb-3 text-sm">Les pastèques</h3>
-              <p class="font-sans text-lg leading-7">
-                Récolte les pastèques dispersées dans les niveaux et explore chaque recoin du parcours.
-              </p>
+              <p class="font-sans text-lg leading-7">Récolte les pastèques dispersées dans les niveaux et explore chaque recoin du parcours.</p>
             </article>
-            <article
-              class="card card-border min-h-90 items-center bg-base-100 px-6 py-8 text-center shadow-xl font-title"
-            >
+            <article class="card card-border min-h-90 items-center bg-base-100 px-6 py-8 text-center shadow-xl font-title">
               <div class="sprite-frame sprite-cochon mb-6" role="img" aria-label="Créature verte Astronomic"></div>
               <h3 class="mb-3 text-sm">Les cochons verts</h3>
-              <p class="font-sans text-lg leading-7">
-                Méfie-toi de ces petites créatures vertes qui se dressent sur ton chemin !
-              </p>
+              <p class="font-sans text-lg leading-7">Méfie-toi de ces petites créatures vertes qui se dressent sur ton chemin !</p>
             </article>
-            <article
-              class="card card-border min-h-90 items-center bg-base-100 px-6 py-8 text-center shadow-xl font-title"
-            >
+            <article class="card card-border min-h-90 items-center bg-base-100 px-6 py-8 text-center shadow-xl font-title">
               <div class="sprite-frame sprite-ananas mb-6" role="img" aria-label="Ananas énergétique Astronomic"></div>
               <h3 class="mb-3 text-sm">L'ananas énergétique</h3>
-              <p class="font-sans text-lg leading-7">
-                Fais le plein d'énergie grâce à l'ananas et profite d'un boost pour poursuivre ton aventure.
-              </p>
+              <p class="font-sans text-lg leading-7">Fais le plein d'énergie grâce à l'ananas et profite d'un boost pour poursuivre ton aventure.</p>
             </article>
           </div>
         </div>
       </section>
-
       <section class="bg-base-200 py-20">
         <div class="container mx-auto px-4">
           <div class="mb-10 text-center">
             <p class="mb-3 text-xs uppercase tracking-[.12em] text-secondary">Contrôles</p>
             <h2 class="text-2xl sm:text-4xl font-title">Les commandes</h2>
           </div>
-          <div class="mx-auto grid max-w-3xl gap-4 sm:grid-cols-2">
+          <div class="mx-auto grid max-w-5xl gap-4 sm:grid-cols-3">
             <div class="card card-border flex min-h-44 flex-col items-center justify-center gap-2 bg-base-100 p-5 text-center">
               <span>Se déplacer</span>
               <div class="flex gap-2">
@@ -163,10 +101,13 @@
                 <kbd class="kbd">W</kbd><span>ou</span><kbd class="kbd">↑</kbd>
               </div>
             </div>
+            <div class="card card-border flex min-h-44 flex-col items-center justify-center gap-2 bg-base-100 p-5 text-center">
+              <span>Menu de pause</span>
+              <kbd class="kbd">ESC</kbd>
+            </div>
           </div>
         </div>
       </section>
-
       <section id="cartes" class="bg-base-200 py-20">
         <div class="container mx-auto px-4">
           <div class="mb-10 text-center">
@@ -176,153 +117,74 @@
           <div id="galerie" class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             <article class="card card-border overflow-hidden bg-base-100 shadow-xl font-title">
               <figure class="h-72 cursor-zoom-in">
-                <a
-                  class="block size-full"
-                  href="./src/assets/images/niveau-01.webp"
-                  data-pswp-width="1247"
-                  data-pswp-height="720"
-                  ><img
-                    class="size-full object-cover"
-                    src="/src/assets/images/niveau-01.webp"
-                    alt="Capture du niveau jardin rose"
-                    loading="lazy"
-                /></a>
+                <a class="block size-full" href="./src/assets/images/niveau-01.webp" data-pswp-width="1247" data-pswp-height="720"><img class="size-full object-cover" src="/src/assets/images/niveau-01.webp" alt="Capture du niveau jardin rose" loading="lazy" /></a>
               </figure>
               <div class="grid grid-cols-[54px_1fr] gap-4 p-5">
                 <span class="row-span-2 text-2xl text-primary">01</span>
                 <h3 class="text-sm">Niveau jardin rose</h3>
-                <p class="font-sans text-lg leading-7">
-                  Bondis de plateforme en plateforme dans un univers sucré où les pastèques t'attendent !
-                </p>
+                <p class="font-sans text-lg leading-7">Bondis de plateforme en plateforme dans un univers sucré où les pastèques t'attendent !</p>
               </div>
             </article>
             <article class="card card-border overflow-hidden bg-base-100 shadow-xl font-title">
               <figure class="h-72 cursor-zoom-in">
-                <a
-                  class="block size-full"
-                  href="./src/assets/images/niveau-02.webp"
-                  data-pswp-width="1600"
-                  data-pswp-height="451"
-                  ><img
-                    class="size-full object-cover"
-                    src="/src/assets/images/niveau-02.webp"
-                    alt="Capture des conduits souterrains"
-                    loading="lazy"
-                /></a>
+                <a class="block size-full" href="./src/assets/images/niveau-02.webp" data-pswp-width="1600" data-pswp-height="451"><img class="size-full object-cover" src="/src/assets/images/niveau-02.webp" alt="Capture des conduits souterrains" loading="lazy" /></a>
               </figure>
               <div class="grid grid-cols-[54px_1fr] gap-4 p-5">
                 <span class="row-span-2 text-2xl text-primary">02</span>
                 <h3 class="text-sm">Les conduits souterrains</h3>
-                <p class="font-sans text-lg leading-7">
-                  Faufile-toi entre les structures métalliques et maîtrise tes sauts pour avancer.
-                </p>
+                <p class="font-sans text-lg leading-7">Faufile-toi entre les structures métalliques et maîtrise tes sauts pour avancer.</p>
               </div>
             </article>
             <article class="card card-border overflow-hidden bg-base-100 shadow-xl font-title">
               <figure class="h-72 cursor-zoom-in">
-                <a
-                  class="block size-full"
-                  href="./src/assets/images/niveau-03.webp"
-                  data-pswp-width="1600"
-                  data-pswp-height="448"
-                  ><img
-                    class="size-full object-cover"
-                    src="/src/assets/images/niveau-03.webp"
-                    alt="Capture de C-Bricolo"
-                    loading="lazy"
-                /></a>
+                <a class="block size-full" href="./src/assets/images/niveau-03.webp" data-pswp-width="1600" data-pswp-height="448"><img class="size-full object-cover" src="/src/assets/images/niveau-03.webp" alt="Capture de C-Bricolo" loading="lazy" /></a>
               </figure>
               <div class="grid grid-cols-[54px_1fr] gap-4 p-5">
                 <span class="row-span-2 text-2xl text-primary">03</span>
                 <h3 class="text-sm">C-Bricolo</h3>
-                <p class="font-sans text-lg leading-7">
-                  Franchis les murs de briques et défie les plateformes mobiles dans ce parcours acrobatique.
-                </p>
+                <p class="font-sans text-lg leading-7">Franchis les murs de briques et défie les plateformes mobiles dans ce parcours acrobatique.</p>
               </div>
             </article>
             <article class="card card-border overflow-hidden bg-base-100 shadow-xl font-title">
               <figure class="h-72 cursor-zoom-in">
-                <a
-                  class="block size-full"
-                  href="./src/assets/images/niveau-04.webp"
-                  data-pswp-width="1600"
-                  data-pswp-height="452"
-                  ><img
-                    class="size-full object-cover"
-                    src="/src/assets/images/niveau-04.webp"
-                    alt="Capture de la Ruine forestière"
-                    loading="lazy"
-                /></a>
+                <a class="block size-full" href="./src/assets/images/niveau-04.webp" data-pswp-width="1600" data-pswp-height="452"><img class="size-full object-cover" src="/src/assets/images/niveau-04.webp" alt="Capture de la Ruine forestière" loading="lazy" /></a>
               </figure>
               <div class="grid grid-cols-[54px_1fr] gap-4 p-5">
                 <span class="row-span-2 text-2xl text-primary">04</span>
                 <h3 class="text-sm">Ruine forestière</h3>
-                <p class="font-sans text-lg leading-7">
-                  Explore des ruines envahies par la végétation et grimpe toujours plus haut.
-                </p>
+                <p class="font-sans text-lg leading-7">Explore des ruines envahies par la végétation et grimpe toujours plus haut.</p>
               </div>
             </article>
             <article class="card card-border overflow-hidden bg-base-100 shadow-xl font-title">
               <figure class="h-72 cursor-zoom-in">
-                <a
-                  class="block size-full"
-                  href="./src/assets/images/niveau-05.webp"
-                  data-pswp-width="1600"
-                  data-pswp-height="446"
-                  ><img
-                    class="size-full object-cover"
-                    src="/src/assets/images/niveau-05.webp"
-                    alt="Capture du niveau cinq"
-                    loading="lazy"
-                /></a>
+                <a class="block size-full" href="./src/assets/images/niveau-05.webp" data-pswp-width="1600" data-pswp-height="446"><img class="size-full object-cover" src="/src/assets/images/niveau-05.webp" alt="Capture du niveau cinq" loading="lazy" /></a>
               </figure>
               <div class="grid grid-cols-[54px_1fr] gap-4 p-5">
                 <span class="row-span-2 text-2xl text-primary">05</span>
                 <h3 class="text-sm">Sécheresse</h3>
-                <p class="font-sans text-lg leading-7">
-                  Traverse les terres arides et enchaîne les sauts précis pour atteindre la sortie.
-                </p>
+                <p class="font-sans text-lg leading-7">Traverse les terres arides et enchaîne les sauts précis pour atteindre la sortie.</p>
               </div>
             </article>
             <article class="card card-border overflow-hidden bg-base-100 shadow-xl font-title">
               <figure class="h-72 cursor-zoom-in">
-                <a
-                  class="block size-full"
-                  href="./src/assets/images/niveau-06.webp"
-                  data-pswp-width="1600"
-                  data-pswp-height="823"
-                  ><img
-                    class="size-full object-cover"
-                    src="/src/assets/images/niveau-06.webp"
-                    alt="Capture du niveau final"
-                    loading="lazy"
-                /></a>
+                <a class="block size-full" href="./src/assets/images/niveau-06.webp" data-pswp-width="1600" data-pswp-height="823"><img class="size-full object-cover" src="/src/assets/images/niveau-06.webp" alt="Capture du niveau final" loading="lazy" /></a>
               </figure>
               <div class="grid grid-cols-[54px_1fr] gap-4 p-5">
                 <span class="row-span-2 text-2xl text-primary">06</span>
                 <h3 class="text-sm">Ruée vers l'or</h3>
-                <p class="font-sans text-lg leading-7">
-                  Maîtrise tes derniers sauts et surmonte les derniers obstacles pour décrocher la victoire.
-                </p>
+                <p class="font-sans text-lg leading-7">Maîtrise tes derniers sauts et surmonte les derniers obstacles pour décrocher la victoire.</p>
               </div>
             </article>
           </div>
         </div>
       </section>
-
       <section class="svg-section min-h-[620px] py-20 text-center">
         <div class="container mx-auto px-4">
           <div class="mb-10">
             <p class="mb-3 text-xs uppercase tracking-[.12em] text-secondary">Ta mission</p>
             <h2 id="mission-title" class="text-2xl sm:text-4xl font-title">En route vers la victoire</h2>
           </div>
-          <svg
-            class="h-[260px] w-full"
-            viewBox="0 0 1400 260"
-            preserveAspectRatio="xMidYMid meet"
-            role="img"
-            aria-label="Trajet de mission Astronomic"
-          >
+          <svg class="h-[260px] w-full" viewBox="0 0 1400 260" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Trajet de mission Astronomic">
             <defs>
               <linearGradient id="mission-gradient" x1="0" x2="1">
                 <stop offset="0" stop-color="#ec4899" />
@@ -332,48 +194,31 @@
                 <stop offset="1" stop-color="#22c55e" />
               </linearGradient>
             </defs>
-            <path
-              id="mission-route"
-              d="M60 210 C180 210, 150 100, 300 145 S470 240, 590 155 S760 75, 870 155 S1040 230, 1140 135 S1260 75, 1340 140"
-              fill="none"
-              stroke="url(#mission-gradient)"
-              stroke-width="12"
-              stroke-linecap="round"
-            />
+            <path id="mission-route" d="M60 210 C180 210, 150 100, 300 145 S470 240, 590 155 S760 75, 870 155 S1040 230, 1140 135 S1260 75, 1340 140" fill="none" stroke="url(#mission-gradient)" stroke-width="12" stroke-linecap="round" />
             <circle id="mission-dot" r="18" cx="60" cy="210" fill="#facc15" stroke="#fff" stroke-width="6" />
           </svg>
           <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-            <article
-              class="mission-1 card card-border min-h-52 place-items-center bg-base-100 p-4 text-center shadow-xl font-title"
-            >
+            <article class="mission-1 card card-border min-h-52 place-items-center bg-base-100 p-4 text-center shadow-xl font-title">
               <span class="text-5xl">🍉</span>
               <h3 class="mt-3 mb-2 text-xs">Récolte les pastèques</h3>
               <p class="font-sans text-lg leading-7">Chaque pastèque rapproche l'équipe du trophée.</p>
             </article>
-            <article
-              class="mission-2 card card-border min-h-52 place-items-center bg-base-100 p-4 text-center shadow-xl font-title"
-            >
+            <article class="mission-2 card card-border min-h-52 place-items-center bg-base-100 p-4 text-center shadow-xl font-title">
               <span class="text-5xl">🍍</span>
               <h3 class="mt-3 mb-2 text-xs">Profite du boost</h3>
               <p class="font-sans text-lg leading-7">L'ananas donne l'énergie nécessaire pour poursuivre.</p>
             </article>
-            <article
-              class="mission-3 card card-border min-h-52 place-items-center bg-base-100 p-4 text-center shadow-xl font-title"
-            >
+            <article class="mission-3 card card-border min-h-52 place-items-center bg-base-100 p-4 text-center shadow-xl font-title">
               <span class="text-5xl">🔑</span>
               <h3 class="mt-3 mb-2 text-xs">Trouve la clé du portail</h3>
               <p class="font-sans text-lg leading-7">La clé ouvre le chemin vers les prochaines zones.</p>
             </article>
-            <article
-              class="mission-4 card card-border min-h-52 place-items-center bg-base-100 p-4 text-center shadow-xl font-title"
-            >
+            <article class="mission-4 card card-border min-h-52 place-items-center bg-base-100 p-4 text-center shadow-xl font-title">
               <span class="text-5xl">🐷</span>
               <h3 class="mt-3 mb-2 text-xs">Élimine les cochons verts</h3>
               <p class="font-sans text-lg leading-7">Évite ou élimine les créatures sur ton parcours.</p>
             </article>
-            <article
-              class="mission-5 card card-border min-h-52 place-items-center bg-base-100 p-4 text-center shadow-xl font-title"
-            >
+            <article class="mission-5 card card-border min-h-52 place-items-center bg-base-100 p-4 text-center shadow-xl font-title">
               <span class="text-5xl">🏆</span>
               <h3 class="mt-3 mb-2 text-xs">Célèbre ta victoire</h3>
               <p class="font-sans text-lg leading-7">Atteins la sortie pour terminer la mission.</p>
@@ -382,11 +227,8 @@
         </div>
       </section>
     </main>
-
     <footer class="border-t border-base-content/10 bg-base-200">
-      <div
-        class="container mx-auto flex min-h-44 flex-col justify-center gap-6 px-4 py-8 text-xs leading-8 md:flex-row md:items-center md:justify-between"
-      >
+      <div class="container mx-auto flex min-h-44 flex-col justify-center gap-6 px-4 py-8 text-xs leading-8 md:flex-row md:items-center md:justify-between">
         <p>
           Projet étudiant réalisé par Albin Hadzic.<br />Techniques d'intégration multimédia, Collège Montmorency.<br />Non
           affilié aux titulaires des droits.
@@ -395,8 +237,7 @@
       </div>
     </footer>
     <audio id="ambience" loop preload="none">
-      <source src="/src/assets/audio/musique-ambiance.mp3" type="audio/mpeg" /></audio
-    ><audio id="boing">
+      <source src="/src/assets/audio/musique-ambiance.mp3" type="audio/mpeg" /></audio><audio id="boing">
       <source src="/src/assets/audio/boing.mp3" type="audio/mpeg" />
     </audio>
     <script type="module" src="/src/main.js"></script>
