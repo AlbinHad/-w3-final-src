@@ -4,7 +4,7 @@ Microsite du jeu Astronomic réalisé pour mon projet final de Web 3 au Collège
 
 ## Liens
 
-- [Site en ligne](https://albinhad.github.io/-w3-final-src/)
+- [Site en ligne](https://albinhad.github.io/-astronomic-site/index.html)
 - [Jeu sur itch.io](https://mbnks.itch.io/astronomic)
 
 ## Technologies utilisées
@@ -22,7 +22,7 @@ Microsite du jeu Astronomic réalisé pour mon projet final de Web 3 au Collège
 
 J'ai utilisé ChatGPT, GitHub Copilot et Codex (GPT-5) pour m'aider avec le code, les animations, les textes et la correction des erreurs.
 
-Fichiers concernés : `index.html`, `jeu.html`, `contact.html` et les fichiers JavaScript.
+Fichiers concernés : `index.html`, `jeu.html`, `contact.html`, `src/gsap.js` et `src/main.js`.
 
 ## Auteur
 
