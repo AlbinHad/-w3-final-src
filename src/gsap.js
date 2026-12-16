@@ -21,21 +21,19 @@ export function gsapAnimations() {
     });
   }
 
-  if (document.querySelector("main section:not(.svg-section) article.card")) {
-    document
-      .querySelectorAll("main section:not(.svg-section) article.card")
-      .forEach((card) => {
-        gsap.from(card, {
-          y: 60,
-          opacity: 0,
-          duration: 0.8,
-          scrollTrigger: {
-            trigger: card,
-            start: "top 90%",
-            toggleActions: "play none none none",
-          },
-        });
+  if (document.querySelector(".reveal-card")) {
+    document.querySelectorAll(".reveal-card").forEach((card) => {
+      gsap.from(card, {
+        y: 60,
+        opacity: 0,
+        duration: 0.8,
+        scrollTrigger: {
+          trigger: card,
+          start: "top 90%",
+          toggleActions: "play none none none",
+        },
       });
+    });
   }
 
   if (
@@ -86,76 +84,29 @@ export function gsapAnimations() {
     });
 
     mission
-      .addLabel("départ")
       .to("#mission-dot", {
         motionPath: {
           path: "#mission-route",
           align: "#mission-route",
           alignOrigin: [0.5, 0.5],
-          start: 0,
-          end: 0.2,
         },
-        duration: 1,
-      })
-      .addLabel("pastèques")
-      .to("#mission-dot", {
-        motionPath: {
-          path: "#mission-route",
-          align: "#mission-route",
-          alignOrigin: [0.5, 0.5],
-          start: 0.2,
-          end: 0.4,
-        },
-        duration: 1,
+        duration: 5,
       })
       .to(
         ".mission-2",
         { opacity: 1, borderColor: "#facc15", duration: 1 },
-        "<",
+        1,
       )
-      .addLabel("boost")
-      .to("#mission-dot", {
-        motionPath: {
-          path: "#mission-route",
-          align: "#mission-route",
-          alignOrigin: [0.5, 0.5],
-          start: 0.4,
-          end: 0.6,
-        },
-        duration: 1,
-      })
       .to(
         ".mission-3",
         { opacity: 1, borderColor: "#facc15", duration: 1 },
-        "<",
+        2,
       )
-      .addLabel("clé")
-      .to("#mission-dot", {
-        motionPath: {
-          path: "#mission-route",
-          align: "#mission-route",
-          alignOrigin: [0.5, 0.5],
-          start: 0.6,
-          end: 0.8,
-        },
-        duration: 1,
-      })
       .to(
         ".mission-4",
         { opacity: 1, borderColor: "#facc15", duration: 1 },
-        "<",
+        3,
       )
-      .addLabel("cochons")
-      .to("#mission-dot", {
-        motionPath: {
-          path: "#mission-route",
-          align: "#mission-route",
-          alignOrigin: [0.5, 0.5],
-          start: 0.8,
-          end: 1,
-        },
-        duration: 1,
-      })
       .to(
         ".mission-5",
         {
@@ -164,21 +115,18 @@ export function gsapAnimations() {
           boxShadow: "0 0 24px #facc15",
           duration: 1,
         },
-        "<",
-      )
-      .addLabel("victoire");
+        4,
+      );
   }
 
-  const sprites = document.querySelectorAll(".sprite-frame");
-
-  sprites.forEach((sprite) => {
-    gsap.set(sprite, { backgroundPositionX: 0 });
-    gsap.to(sprite, {
+  if (document.querySelector(".sprite-frame")) {
+    gsap.set(".sprite-frame", { backgroundPositionX: 0 });
+    gsap.to(".sprite-frame", {
       y: -8,
       duration: 1,
       repeat: -1,
       yoyo: true,
       ease: "sine.inOut",
     });
-  });
+  }
 }

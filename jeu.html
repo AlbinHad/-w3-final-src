@@ -15,7 +15,7 @@
         <a class="btn btn-sm btn-ghost text-sm" href="./index.html">Accueil</a><a class="btn btn-sm btn-primary text-sm" href="./jeu.html">Le jeu</a><a class="btn btn-sm btn-ghost text-sm" href="./contact.html">Contact</a>
       </nav>
       <div class="navbar-end ml-4 flex flex-none items-center justify-end gap-2">
-        <label class="flex items-center gap-2" title="Changer le thème"><span id="theme-icon-sun" class="icon-sun grid size-5 place-items-center text-xl leading-none text-primary" aria-hidden="true"></span><input type="checkbox" class="toggle toggle-primary theme-controller" value="astronomic-dark" aria-label="Activer le thème sombre" /><span id="theme-icon-moon" class="icon-moon grid size-5 place-items-center text-xl leading-none opacity-50" aria-hidden="true"></span></label><button id="sound-toggle" class="btn btn-circle btn-ghost grid place-items-center" type="button" aria-label="Activer la musique" aria-pressed="false">
+<label class="flex items-center gap-2" title="Changer le thème"><span id="theme-icon-sun" class="icon-sun grid size-5 place-items-center text-xl leading-none text-primary" aria-hidden="true"></span><input type="checkbox" class="toggle toggle-primary theme-controller" value="dark" aria-label="Activer le thème sombre" /><span id="theme-icon-moon" class="icon-moon grid size-5 place-items-center text-xl leading-none opacity-50" aria-hidden="true"></span></label><button id="sound-toggle" class="btn btn-circle btn-ghost grid place-items-center" type="button" aria-label="Activer la musique" aria-pressed="false">
           <span class="icon-volume-x text-xl leading-none" aria-hidden="true"></span>
         </button>
         <div class="dropdown dropdown-end md:hidden">
@@ -53,22 +53,22 @@
             <h2 class="text-2xl sm:text-4xl font-title">Bien plus qu'une aventure spatiale</h2>
           </div>
           <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            <article class="card card-border min-h-90 items-center bg-base-100 px-6 py-8 text-center shadow-xl font-title">
+            <article class="reveal-card card card-border min-h-90 items-center bg-base-100 px-6 py-8 text-center shadow-xl font-title">
               <div class="sprite-frame sprite-astronaute mb-6" role="img" aria-label="Astronaute Astronomic"></div>
               <h3 class="mb-3 text-sm">L'astronaute</h3>
               <p class="font-sans text-lg leading-7">Incarne un explorateur spatial et pars à la découverte de six mondes remplis de défis et de surprises.</p>
             </article>
-            <article class="card card-border min-h-90 items-center bg-base-100 px-6 py-8 text-center shadow-xl font-title">
+            <article class="reveal-card card card-border min-h-90 items-center bg-base-100 px-6 py-8 text-center shadow-xl font-title">
               <div class="sprite-frame sprite-melon mb-6" role="img" aria-label="Pastèque Astronomic"></div>
               <h3 class="mb-3 text-sm">Les pastèques</h3>
               <p class="font-sans text-lg leading-7">Récolte les pastèques dispersées dans les niveaux et explore chaque recoin du parcours.</p>
             </article>
-            <article class="card card-border min-h-90 items-center bg-base-100 px-6 py-8 text-center shadow-xl font-title">
+            <article class="reveal-card card card-border min-h-90 items-center bg-base-100 px-6 py-8 text-center shadow-xl font-title">
               <div class="sprite-frame sprite-cochon mb-6" role="img" aria-label="Créature verte Astronomic"></div>
               <h3 class="mb-3 text-sm">Les cochons verts</h3>
               <p class="font-sans text-lg leading-7">Méfie-toi de ces petites créatures vertes qui se dressent sur ton chemin !</p>
             </article>
-            <article class="card card-border min-h-90 items-center bg-base-100 px-6 py-8 text-center shadow-xl font-title">
+            <article class="reveal-card card card-border min-h-90 items-center bg-base-100 px-6 py-8 text-center shadow-xl font-title">
               <div class="sprite-frame sprite-ananas mb-6" role="img" aria-label="Ananas énergétique Astronomic"></div>
               <h3 class="mb-3 text-sm">L'ananas énergétique</h3>
               <p class="font-sans text-lg leading-7">Fais le plein d'énergie grâce à l'ananas et profite d'un boost pour poursuivre ton aventure.</p>
@@ -115,7 +115,7 @@
             <h2 class="text-2xl sm:text-4xl font-title">Un parcours à travers les niveaux</h2>
           </div>
           <div id="galerie" class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            <article class="card card-border overflow-hidden bg-base-100 shadow-xl font-title">
+            <article class="reveal-card card card-border overflow-hidden bg-base-100 shadow-xl font-title">
               <figure class="h-72 cursor-zoom-in">
                 <a class="block size-full" href="./src/assets/images/niveau-01.webp" data-pswp-width="1247" data-pswp-height="720"><img class="size-full object-cover" src="/src/assets/images/niveau-01.webp" alt="Capture du niveau jardin rose" loading="lazy" /></a>
               </figure>
@@ -125,7 +125,7 @@
                 <p class="font-sans text-lg leading-7">Bondis de plateforme en plateforme dans un univers sucré où les pastèques t'attendent !</p>
               </div>
             </article>
-            <article class="card card-border overflow-hidden bg-base-100 shadow-xl font-title">
+            <article class="reveal-card card card-border overflow-hidden bg-base-100 shadow-xl font-title">
               <figure class="h-72 cursor-zoom-in">
                 <a class="block size-full" href="./src/assets/images/niveau-02.webp" data-pswp-width="1600" data-pswp-height="451"><img class="size-full object-cover" src="/src/assets/images/niveau-02.webp" alt="Capture des conduits souterrains" loading="lazy" /></a>
               </figure>
@@ -135,7 +135,7 @@
                 <p class="font-sans text-lg leading-7">Faufile-toi entre les structures métalliques et maîtrise tes sauts pour avancer.</p>
               </div>
             </article>
-            <article class="card card-border overflow-hidden bg-base-100 shadow-xl font-title">
+            <article class="reveal-card card card-border overflow-hidden bg-base-100 shadow-xl font-title">
               <figure class="h-72 cursor-zoom-in">
                 <a class="block size-full" href="./src/assets/images/niveau-03.webp" data-pswp-width="1600" data-pswp-height="448"><img class="size-full object-cover" src="/src/assets/images/niveau-03.webp" alt="Capture de C-Bricolo" loading="lazy" /></a>
               </figure>
@@ -145,7 +145,7 @@
                 <p class="font-sans text-lg leading-7">Franchis les murs de briques et défie les plateformes mobiles dans ce parcours acrobatique.</p>
               </div>
             </article>
-            <article class="card card-border overflow-hidden bg-base-100 shadow-xl font-title">
+            <article class="reveal-card card card-border overflow-hidden bg-base-100 shadow-xl font-title">
               <figure class="h-72 cursor-zoom-in">
                 <a class="block size-full" href="./src/assets/images/niveau-04.webp" data-pswp-width="1600" data-pswp-height="452"><img class="size-full object-cover" src="/src/assets/images/niveau-04.webp" alt="Capture de la Ruine forestière" loading="lazy" /></a>
               </figure>
@@ -155,7 +155,7 @@
                 <p class="font-sans text-lg leading-7">Explore des ruines envahies par la végétation et grimpe toujours plus haut.</p>
               </div>
             </article>
-            <article class="card card-border overflow-hidden bg-base-100 shadow-xl font-title">
+            <article class="reveal-card card card-border overflow-hidden bg-base-100 shadow-xl font-title">
               <figure class="h-72 cursor-zoom-in">
                 <a class="block size-full" href="./src/assets/images/niveau-05.webp" data-pswp-width="1600" data-pswp-height="446"><img class="size-full object-cover" src="/src/assets/images/niveau-05.webp" alt="Capture du niveau cinq" loading="lazy" /></a>
               </figure>
@@ -165,7 +165,7 @@
                 <p class="font-sans text-lg leading-7">Traverse les terres arides et enchaîne les sauts précis pour atteindre la sortie.</p>
               </div>
             </article>
-            <article class="card card-border overflow-hidden bg-base-100 shadow-xl font-title">
+            <article class="reveal-card card card-border overflow-hidden bg-base-100 shadow-xl font-title">
               <figure class="h-72 cursor-zoom-in">
                 <a class="block size-full" href="./src/assets/images/niveau-06.webp" data-pswp-width="1600" data-pswp-height="823"><img class="size-full object-cover" src="/src/assets/images/niveau-06.webp" alt="Capture du niveau final" loading="lazy" /></a>
               </figure>
